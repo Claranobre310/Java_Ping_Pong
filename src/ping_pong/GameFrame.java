@@ -6,9 +6,11 @@ import javax.swing.*;
 				/* game frame */
 public class GameFrame extends JFrame{
 	
-	GamePanel Panel = new GamePanel();
+	GamePanel panel;
 
 	GameFrame(){
-		
+		 panel = new GamePanel();
+		 this.add(panel);
+		 this.setTitle("Ping Pong");
 	}
 }
