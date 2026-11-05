@@ -12,5 +12,12 @@ public class GameFrame extends JFrame{
 		 panel = new GamePanel();
 		 this.add(panel);
 		 this.setTitle("Ping Pong");
+		 this.setResizable(false);
+		 this.setBackground(Color.pink);
+		 this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+		 this.pack();
+		 this.setVisible(true);
+		 this.setLocationRelativeTo(null);
+		 
 	}
 }
