@@ -33,7 +33,8 @@ public class GamePanel extends JPanel implements Runnable{
 		gameThread.start();
 	}
 	private void newPaddles() {		// se der erro é essa parte aqui do programa (muito provavel.) se mesmo tirando e fazendo de novo der td errado fazer a classe ( de nvo)
-		// TODO Auto-generated method stub
+		paddle1 = new Paddle(0, (GAME_HEIGHT / 2)-(PADDLE_HEIGHT/2), PADDLE_WIDTH, PADDLE_HEIGHT,1); //Esse 1 meio que fica como o 'id' do paddle 1
+		paddle2 = new Paddle((GAME_WIDTH - PADDLE_WIDTH), ((GAME_HEIGHT / 2)-(PADDLE_HEIGHT/2)) , PADDLE_WIDTH, PADDLE_HEIGHT,2);
 		
 	}
 	public void newBola() {
@@ -49,7 +50,12 @@ public class GamePanel extends JPanel implements Runnable{
 		draw(graphics);
 		g.drawImage(image,0,0,this);	//coordenadas
 		}
-	public void draw(Graphics g) {}
+	public void draw(Graphics g) {
+		paddle1.draw(g);
+		paddle2.draw(g);
+
+		
+	}
 	public void move() {
 		
 	}
@@ -71,16 +77,18 @@ public class GamePanel extends JPanel implements Runnable{
 				checaColisao();
 				repaint();
 				delta--;
-				System.out.println("teste!");
 			}
 		}
 	}
 	public class AL extends KeyAdapter{							/* ACTION LISTENER */
 		public void keyPressed(KeyEvent e) {
+			paddle1.keyPressed(e);
+			paddle2.keyPressed(e);
 			
 		}
 		public void keyReleased(KeyEvent e) {
-			
+			paddle1.keyReleased(e);
+			paddle2.keyReleased(e);
 		}
 	}
 	
