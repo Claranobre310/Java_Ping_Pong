@@ -38,6 +38,9 @@ public class GamePanel extends JPanel implements Runnable{
 		
 	}
 	public void newBola() {
+		//random = new Random();
+		bola = new Bola((GAME_WIDTH/2)-(BALL_DIAMETER/2), (GAME_HEIGHT/2)-(BALL_DIAMETER/2), BALL_DIAMETER, BALL_DIAMETER); /* (x, y) */
+		
 		
 	} /* sempre que chamar ele dá outra bola, p qdo a bola n pegar na bordinha por ex. */
 	public void newBorda() {
@@ -50,28 +53,41 @@ public class GamePanel extends JPanel implements Runnable{
 		draw(graphics);
 		g.drawImage(image,0,0,this);	//coordenadas
 		}
+	
 	public void draw(Graphics g) {
 		paddle1.draw(g);
 		paddle2.draw(g);
-
-		
+		bola.draw(g);
 	}
+	
 	public void move() {
-		
+		paddle1.move();
+		paddle2.move();
+		bola.move();
 	}
+	
 	public void checaColisao() {
-		if (paddle1.y<=0) {
-			paddle1.y=0;
-			if (paddle1.y >= (GAME_HEIGHT-PADDLE_HEIGHT)) {
-				paddle1.y = (GAME_HEIGHT-PADDLE_HEIGHT);}
+		if (bola.y <= 0) {
+			bola.setYDirection(-bola.yVelocity);
+			
 		}
+		if (bola.y >= GAME_HEIGHT-BALL_DIAMETER) {
+			bola.setYDirection(-bola.yVelocity);
+			
+		}
+		
+		
+		
+		if (paddle1.y<=0) {
+			paddle1.y=0;}
+		if (paddle1.y >= (GAME_HEIGHT-PADDLE_HEIGHT)) {
+				paddle1.y = (GAME_HEIGHT-PADDLE_HEIGHT);}
 		if (paddle2.y<=0) {
-			paddle2.y=0;
-			if (paddle2.y >= (GAME_HEIGHT-PADDLE_HEIGHT)) {
+			paddle2.y=0;}
+		if (paddle2.y >= (GAME_HEIGHT-PADDLE_HEIGHT)) {
 				paddle2.y = (GAME_HEIGHT-PADDLE_HEIGHT);}
 		}
 		
-	}
 	public void run() {
 		//loop do jogo 
 		long lastTime =  System.nanoTime();
