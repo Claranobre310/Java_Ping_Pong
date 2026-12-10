@@ -75,8 +75,28 @@ public class GamePanel extends JPanel implements Runnable{
 			bola.setYDirection(-bola.yVelocity);
 			
 		}
-		
-		
+		//colide bolas c os paineizinhos do lado
+		if(bola.intersects(paddle1)) { //o intersects avalia os dois métodos pra ver se tem alguma interseccao/colisao entre os dois.
+			bola.xVelocity = Math.abs(bola.xVelocity);
+			bola.xVelocity++;
+			if (bola.yVelocity > 0) {
+				bola.yVelocity++;
+			} else {
+				bola.yVelocity--;
+				bola.setXDirection(bola.xVelocity);
+				bola.setYDirection(bola.yVelocity);
+			}
+		}
+		if(bola.intersects(paddle2)) { //o intersects avalia os dois métodos pra ver se tem alguma interseccao/colisao entre os dois.
+			bola.xVelocity = Math.abs(bola.xVelocity);
+			bola.xVelocity++;
+			if (bola.yVelocity > 0) {
+				bola.yVelocity++;
+			} else {
+				bola.yVelocity--;
+				bola.setXDirection(-bola.xVelocity);
+				bola.setYDirection(bola.yVelocity);
+			}}
 		
 		if (paddle1.y<=0) {
 			paddle1.y=0;}

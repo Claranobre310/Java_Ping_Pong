@@ -11,7 +11,7 @@ public class Bola extends Rectangle{
 	
 	int xVelocity;
 	int yVelocity;
-	int initialSpeed;
+	int initialSpeed = 3;
 	
 	Bola(int x, int y, int width, int height){
 		super(x,y,width,height);
@@ -24,7 +24,7 @@ public class Bola extends Rectangle{
 		int randomYDirection = random.nextInt(2); // 0 ou 1 
 		if(randomYDirection == 0) 				// se for igual a 0 a bola vai pra esquerda
 			randomYDirection --;
-	setYDirection(randomYDirection);
+	setYDirection(randomYDirection*initialSpeed);
 }
 	
 	public void setYDirection(int randomYDirection) {
