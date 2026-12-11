@@ -38,7 +38,7 @@ public class GamePanel extends JPanel implements Runnable{
 		
 	}
 	public void newBola() {
-		//random = new Random();
+		random = new Random();
 		bola = new Bola((GAME_WIDTH/2)-(BALL_DIAMETER/2), (GAME_HEIGHT/2)-(BALL_DIAMETER/2), BALL_DIAMETER, BALL_DIAMETER); /* (x, y) */
 		
 		
@@ -58,6 +58,7 @@ public class GamePanel extends JPanel implements Runnable{
 		paddle1.draw(g);
 		paddle2.draw(g);
 		bola.draw(g);
+		score.draw(g);
 	}
 	
 	public void move() {
@@ -76,27 +77,20 @@ public class GamePanel extends JPanel implements Runnable{
 			
 		}
 		//colide bolas c os paineizinhos do lado
-		if(bola.intersects(paddle1)) { //o intersects avalia os dois métodos pra ver se tem alguma interseccao/colisao entre os dois.
-			bola.xVelocity = Math.abs(bola.xVelocity);
-			bola.xVelocity++;
-			if (bola.yVelocity > 0) {
-				bola.yVelocity++;
-			} else {
-				bola.yVelocity--;
-				bola.setXDirection(bola.xVelocity);
-				bola.setYDirection(bola.yVelocity);
-			}
+		if (bola.intersects(paddle1)) {
+		    bola.xVelocity = Math.abs(bola.xVelocity) + 1;
+		    if (bola.yVelocity > 0) bola.yVelocity++;
+		    else bola.yVelocity--;
+		    bola.setXDirection(bola.xVelocity);
+		    bola.setYDirection(bola.yVelocity);
 		}
-		if(bola.intersects(paddle2)) { //o intersects avalia os dois métodos pra ver se tem alguma interseccao/colisao entre os dois.
-			bola.xVelocity = Math.abs(bola.xVelocity);
-			bola.xVelocity++;
-			if (bola.yVelocity > 0) {
-				bola.yVelocity++;
-			} else {
-				bola.yVelocity--;
-				bola.setXDirection(-bola.xVelocity);
-				bola.setYDirection(bola.yVelocity);
-			}}
+		if (bola.intersects(paddle2)) {
+		    bola.xVelocity = -(Math.abs(bola.xVelocity) + 1);
+		    if (bola.yVelocity > 0) bola.yVelocity++;
+		    else bola.yVelocity--;
+		    bola.setXDirection(bola.xVelocity);
+		    bola.setYDirection(bola.yVelocity);
+		}
 		
 		if (paddle1.y<=0) {
 			paddle1.y=0;}
@@ -106,8 +100,22 @@ public class GamePanel extends JPanel implements Runnable{
 			paddle2.y=0;}
 		if (paddle2.y >= (GAME_HEIGHT-PADDLE_HEIGHT)) {
 				paddle2.y = (GAME_HEIGHT-PADDLE_HEIGHT);}
-		}
 		
+		//da pra algum jogador ponto e cria novo painel e bola
+		
+		if (bola.x <= 0) {
+			score.player2++;
+			newPaddles();
+			newBola();
+			System.out.println("Player 2:" + score.player2);
+		}
+		if (bola.x >= GAME_WIDTH - BALL_DIAMETER) {
+			score.player1++;
+			newPaddles();
+			newBola();
+			System.out.println("Player 1:" + score.player1);
+		}
+		}
 	public void run() {
 		//loop do jogo 
 		long lastTime =  System.nanoTime();
